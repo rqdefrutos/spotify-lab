@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% set bottom_menu = true %}
+
+{% block body %}
+    <p>Group the tracks of the playlist by a category of your choice.</p>
+
+    <form action="/group" method="post">
+
+        <select name="category" required style="font-family: Verdana">
+            <option selected value="" disabled>Choose Category</option>
+            <option value="album">Album</option>
+            <option value="year">Year</option>
+            <option value="artist">Artist</option>
+        </select>
+        
+        <input type="submit">
+    </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% set bottom_menu = true %}
+
+{% block body %}
+    <table>
+        <thead>
+            <tr>
+                <th>Value</th>
+                <th>Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for group_value in groups %}
+                <tr>
+                    <td>{{ group_value }}</td>
+                    <td>{{ groups[group_value] | length }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% for group_value in groups %}
+        <p><b>{{ group_value }}</b></p>
+        <ul>
+            {% for idx in groups[group_value] %}
+                <li><p>{{ pl.iloc[idx]['name'] }}</p></li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% set bottom_menu = false %}
+
+{% block body %}
+
+    <p>
+        Welcome to Spotify Lab! Enter the URL of your favourite Spotify playlist and all the information will be displayed. You can then order or group your songs.
+    </p>
+
+    <form action="/" method="post" style="display: flex; gap: 8px;">
+        <input autocomplete="off" autofocus name="playlist_url" placeholder="Introduce Playlist URL" type="url" style="flex: 1; min-width: 0;" spellcheck="false">
+        <input type="submit">
+    </form>
+
+    <p>For long playlists it can take a few minutes.</p>
+
+{% endblock %}

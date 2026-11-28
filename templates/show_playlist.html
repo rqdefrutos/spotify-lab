@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% set bottom_menu = true %}
+
+{% block body %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Album</th>
+                <th>Artist(s)</th>
+                <th>Release Date</th>
+                <th>Duration</th>
+                {% if show_play_count %}
+                    <th>Play Count</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in range(table|length) %}
+                <tr>
+                    <td>
+                        <a href="{{ table['track_url'].iloc[i] }}">
+                            {{ table["name"].iloc[i] }}
+                        </a>
+                    </td>
+                    <td>{{ table["album"].iloc[i] }}</td>
+                    <td>
+                        {% for artist in table["artists"].iloc[i] %}
+                            <p>{{ artist.name }}</p>
+                        {% endfor %}
+                    </td>
+                    <td>{{ table["release_date"].iloc[i] }}</td>
+                    <td>{{ table["duration"].iloc[i] }}</td>
+                    {% if show_play_count %}
+                        <td>{{ "{:,}".format(table["play_count"].iloc[i]) }}</td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

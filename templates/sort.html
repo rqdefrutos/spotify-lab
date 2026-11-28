@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% set bottom_menu = true %}
+
+{% block body %}
+    <p>Order the tracks of the playlist by a category of your choice.</p>
+
+    <form action="/sort" method="post">
+        
+        <select name="column" required>
+            <option selected value="" disabled>Choose Category</option>
+            <option value="name">Name</option>
+            <option value="release_date">Release Date</option>
+            <option value="duration">Duration</option>
+            <option value="play_count">Play Count</option>
+        </select>
+        
+        <input name="ascending" type="radio" value="true" checked>Ascending
+        <input name="ascending" type="radio" value="false">Descending
+        
+        <input type="submit">
+    </form>
+{% endblock %}
